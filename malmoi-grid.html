@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malmoi · 2열 격자 시안</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#111110;--mut:#6d6c66;--line:#e4e4e4;--blue:#031ff1;--kr:'Inter','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 var(--kr)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,2.5vw,36px);font:500 13px/1 var(--kr)}
+.top a{color:inherit;text-decoration:none;padding:8px 0}
+.top .n{color:var(--blue);font-weight:600}
+.hd{padding:clamp(28px,5vw,72px) clamp(16px,2.5vw,36px) clamp(20px,3vw,40px)}
+.hd h1{margin:0;font:600 clamp(36px,6vw,96px)/1 var(--kr);letter-spacing:-.02em}
+.hd p{margin:.8em 0 0;color:var(--mut);font-size:14px}
+.g{list-style:none;margin:0;padding:0 clamp(16px,2.5vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.g li{min-width:0}
+.g button{all:unset;display:block;width:100%;cursor:zoom-in}
+.g button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.m{display:block;aspect-ratio:4/3;background:#101012;overflow:hidden}
+.m video,.m img{width:100%;height:100%;object-fit:contain;display:block}
+.c{display:flex;gap:12px;align-items:baseline;padding:10px 0 0;font-size:13px;color:var(--mut)}
+.c b{color:var(--blue);font-weight:600;flex:none}
+.c span{flex:1;color:var(--fg)}
+.c i{font-style:normal;flex:none}
+.tx{aspect-ratio:4/3;background:var(--blue);color:#fff;padding:clamp(18px,3vw,44px);display:flex;align-items:flex-end;overflow:auto}
+.tx b{display:block;font:600 13px/1 var(--kr);letter-spacing:.04em;margin-bottom:14px;opacity:.8}
+.tx p{margin:0;font-size:clamp(13px,1.35vw,18px);line-height:1.7}
+.tx div{width:100%}
+.s{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,64px) clamp(16px,2vw,32px);padding:clamp(48px,8vw,120px) clamp(16px,2.5vw,36px)}
+.s section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.s h2{grid-column:1/5;margin:0;font:600 13px/1.7 var(--kr);color:var(--blue)}
+.s .bd{grid-column:5/13;max-width:68ch;min-width:0}.s .bd p,.s .bd ul{margin:0 0 .6em}.s .bd ul{padding-left:1.1em}@media(max-width:720px){.s .bd{grid-column:1/-1}}
+dialog{border:0;padding:0;background:#000;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:#000}
+.lb{height:100%;display:grid;grid-template-rows:1fr auto;gap:16px;padding:clamp(12px,2vw,28px)}
+.lb .st{min-height:0;display:flex;align-items:center;justify-content:center}
+.lb .st video,.lb .st img{max-width:100%;max-height:100%}
+.lb p{margin:0;max-width:70ch;font-size:14px;line-height:1.7;color:#ddd}
+.lb p b{color:#8b97ff;margin-right:10px}
+.lb button{all:unset;position:absolute;top:16px;right:20px;z-index:2;background:rgba(0,0,0,.55);padding:8px 10px;cursor:pointer;font:500 13px/1 var(--kr);padding:8px}
+.lb button:focus-visible{outline:2px solid #fff}
+@media(max-width:720px){.s h2,.s p{grid-column:1/-1}.c i{display:none}.g{grid-template-columns:1fr}.tx{aspect-ratio:auto}}
+.dl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0}.dl div{display:contents}.dl dt{grid-column:1/5;font:600 13px/1.7 var(--kr);color:var(--blue)}.dl dd{grid-column:5/13;margin:0 0 6px}.band{background:var(--blue);color:#fff;margin:clamp(8px,1vw,14px) clamp(16px,2.5vw,36px) 0;padding:clamp(18px,3vw,44px);font-size:clamp(14px,1.4vw,18px);line-height:1.7}.band b{display:block;font:600 13px/1 var(--kr);letter-spacing:.04em;margin-bottom:14px;opacity:.8}.band p{margin:0;max-width:70ch}.lb .pn{position:absolute;bottom:20px;right:20px;display:flex;gap:18px}.lb .pn button{position:static}@media(max-width:720px){.dl dt,.dl dd{grid-column:1/-1}}</style></head><body>
+<div class="top"><a class="n" href="index.html">Songjoo Choi</a><a href="index.html#malmoi">Back</a></div>
+<div class="hd"><h1>Malmoi</h1><p>말모이 · 2열 격자 시안</p></div>
+<ul class="g">
+<li><button type="button" data-i="0"><span class="m"><img src="assets/malmoi.jpg" alt="말모이: 그많은 말들은 어디로 갔을까?" loading="lazy"></span><span class="c"><b>Fig. 01</b><span>타이틀 화면</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="1"><span class="m"><video src="assets/malmoi-final.mp4" poster="assets/posters/malmoi-final.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 02</b><span>완성된 프로젝트 시연 영상</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="2"><span class="m"><img src="assets/process-sketch.jpg" alt="초기 전시 공간 스케치" loading="lazy"></span><span class="c"><b>Fig. 03</b><span>초기 전시 공간 스케치</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="3"><span class="m"><img src="assets/process-td-tree.jpg" alt="TouchDesigner 나무 이미지 실험" loading="lazy"></span><span class="c"><b>Fig. 04</b><span>TouchDesigner 실험</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="4"><span class="m"><img src="assets/process-unity-words.jpg" alt="Unity 단어 띄우기 실험" loading="lazy"></span><span class="c"><b>Fig. 05</b><span>Unity 실험</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="5"><span class="m"><video src="assets/process-tree.mp4" poster="assets/posters/process-tree.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 06</b><span>나무 비주얼 첫 시안</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="6"><span class="m"><img src="assets/process-char.jpg" alt="희노애락 캐릭터와 모이 첫 시안" loading="lazy"></span><span class="c"><b>Fig. 07</b><span>희·노·애·락 캐릭터 시안과 모이</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="7"><span class="m"><img src="assets/process-logo.jpg" alt="로고 시안 검수" loading="lazy"></span><span class="c"><b>Fig. 08</b><span>로고 시안 검수</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="8"><span class="m"><video src="assets/process-unity1.mp4" poster="assets/posters/process-unity1.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 09</b><span>1차 시안 Unity 기능 테스트</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="9"><span class="m"><img src="assets/unity-nogame.jpg" alt="Unity 편집기 — 노 게임 씬" loading="lazy"></span><span class="c"><b>Fig. 10</b><span>Unity 편집기</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="10"><span class="m"><img src="assets/unity-wordinfo.jpg" alt="Unity 편집기 — 애 단어 정보 씬" loading="lazy"></span><span class="c"><b>Fig. 11</b><span>Unity 편집기</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="11"><span class="m"><video src="assets/malmoi-wall.mp4" poster="assets/posters/malmoi-wall.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 12</b><span>1차 개발</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="12"><span class="m"><img src="assets/malmoi-td.jpg" alt="TouchDesigner 네트워크: 오디오 반응형 비주얼" loading="lazy"></span><span class="c"><b>Fig. 13</b><span>1차 개발</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="13"><span class="m"><video src="assets/malmoi-wall2.mp4" poster="assets/posters/malmoi-wall2.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 14</b><span>2차 개발</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="14"><span class="m"><img src="assets/malmoi-td2.jpg" alt="TouchDesigner 2차 개발 네트워크: 오디오 분석, Unity 신호 수신, 감정별 비주얼, 양쪽 벽 출력" loading="lazy"></span><span class="c"><b>Fig. 15</b><span>2차 개발</span><i>Image</i></span></button></li>
+<li class="tx"><div><b>Concept</b><p>감정의 말들을 찾아 모으는 참여형 인터랙티브 게임. 손동작으로 즐기는 리듬 제스처 게임으로, 희·노·애·락 네 요정과 함께 감정 단어를 찾아 하나의 나무에 모읍니다. 게임 전체 디렉팅과 아이디어, Unity 게임 개발, TouchDesigner 비주얼 개발을 맡았습니다.</p></div></li>
+</ul>
+
+<div class="s">
+<section><dl class="dl"><div><dt>구분</dt><dd>졸업작품 · 캡스톤 디자인 (팀 OCTAVE 8인)</dd></div><div><dt>유형</dt><dd>인터랙티브 전시 · 리듬 제스처 게임</dd></div><div><dt>도구</dt><dd>Unity(C#) · 웹캠 손 인식 · TouchDesigner</dd></div><div><dt>역할</dt><dd>아이디어 · 게임 디렉팅 · Unity 개발 · TD 비주얼</dd></div><div><dt>상태</dt><dd>프로젝트 완성 · 졸업작품 심사 PT 전체 1등</dd></div><div><dt>Tags</dt><dd>Experience Design · Interaction Design · Creative Coding · Prototyping</dd></div></dl></section>
+<section><h2>졸업작품 개요</h2><div class="bd"><ul><li>캡스톤 디자인(심한수 교수님) 졸업작품, 팀 OCTAVE 8명 (기획 2 · 디자인 4 · 프로그래머 2)</li><li>작품명 말모이: 감정의 말들을 모아 감정의 숲을 함께 채우는 참여형 인터랙티브 게임</li><li>주 관람객은 졸업전시를 찾는 대학생, 부 관람객은 교수진·실무자·디자인 전공생</li><li>졸업작품 심사에서 발표(PT)를 맡아 전체 1등</li></ul></div></section>
+<section><h2>기획 의도</h2><div class="bd"><ul><li>문제: 감정은 느끼는데 어울리는 말이 바로 떠오르지 않고, 아는 단어도 뜻과 뉘앙스를 설명하기 어려움</li><li>근거: 2025년 연구에서 첫 응답의 68%가 '행복' 또는 '슬픔' (194명, 60초 동안 감정 단어 말하기)</li><li>방향: 감정 단어를 발견하고 뜻을 확인한 뒤, 기억하고 싶은 말을 실물 나무에 남겨 함께 채우는 경험</li><li>리듬 제스처 게임을 택한 이유: 리듬이 참여를 이끌고, 손동작이 단어 선택이 되고, 말 모으기가 이야기와 행동으로 이어짐</li></ul></div></section>
+<section><h2>아이디어의 시작과 변화</h2><div class="bd"><ul><li>시작(본인 아이디어): 고전영화 아카이브로 교수님께 피드백을 받던 중 "교조적이다"라는 단어의 뜻이 궁금해졌고, 요즘 내 언어 습관이 걱정돼 이를 프로젝트 주제로 삼음</li><li>초기 방향: 언어를 자연의 상징인 나무에 빗대어 언어 생태계를 되살리는 이야기, 캐릭터와 리듬게임 요소 없는 진지한 톤</li><li>초기 실험: 전시 공간 스케치, TouchDesigner 나무 실험, Unity 단어 띄우기 실험을 직접 주도하고 개발</li><li>기술 고민: 나무 보조 비주얼을 TouchDesigner와 웹 코딩 중 무엇으로 만들지 갈등하다 JavaScript로 첫 시안 제작</li><li>전환: 국어 독해력을 높이는 방법이 지루하다고 판단 → 리듬으로 재미있게 → 리듬게임으로 결정</li><li>콘셉트 제안(본인): 희·노·애·락 네 감정을 대표 캐릭터로, 네 요정 생태계의 상징 "모이"(나무)를 등장인물로</li><li>1차 시안을 Unity에 넣어 손 인식 입력, 캐릭터 선택, 블록, 목숨 기능을 처음 테스트</li></ul></div></section>
+<section><h2>조사와 분석</h2><div class="bd"><ul><li>벤치마킹 4개: Beat Saber(박자에 맞춘 동작), How We Feel(감정 단어 선택·기록), teamLab Sketch Aquarium(관람객 참여 결과가 모임), 오노 요코 Wish Tree(소원을 나무에 걸어 함께 채움)</li><li>포지셔닝: 감정 어휘 탐색 비중이 높고 결과가 공동 작품으로 모이는 영역을 목표로 설정</li><li>설문 (2026.9.3~9.5, 61명): 아는 단어도 뜻·뉘앙스 설명이 어렵다 85.3%, 어울리는 단어가 안 떠오른 적 있다 83.7%, 더 정확한 표현을 아는 것이 도움이 된다 93.4%</li><li>단어·감정 콘텐츠를 접한 형태는 유튜브·숏폼 70.9%, 전시·체험형은 12.7%</li><li>페르소나 3종: 말을 찾고 싶은 관람객, 뜻을 다시 보고 싶은 관람객(리듬게임이 낯섦), 자기 참여가 작품에 남기를 바라는 관람객</li><li>약점(게임 중에는 단어를 살펴보기 어려움) 대응: 게임 뒤 단어 정보 화면으로 뜻 확인을 분리</li></ul></div></section>
+<section><h2>체험 흐름</h2><div class="bd"><ul><li>오프닝: 희·노·애·락 네 요정의 초대와 말을 모으는 목적, 손동작 안내</li><li>캐릭터를 고르면 요정별로 다른 리듬 제스처 게임 진행, 박자에 맞춰 나오는 감정 단어를 손동작으로 선택</li><li>게임에서 만난 단어는 단어 정보 화면에서 뜻을 다시 확인</li><li>기억하고 싶은 말을 골라 기록하고 결과 나무에 남김, 다른 관람객의 말도 함께 확인</li></ul></div></section>
+<section><h2>내 역할</h2><div class="bd"><ul><li>아이디어 제안과 게임 전체 디렉팅</li><li>프로그래머로서 Unity 게임 개발과 TouchDesigner 비주얼 개발 담당</li><li>캐릭터·로고 디자인은 팀 디자이너가 제작, 방향 지시와 검수는 본인, 완성된 소스를 Unity 화면에 배치해 입력과 화면 전환으로 연결</li><li>졸업작품 심사 발표(PT) 담당</li></ul></div></section>
+<section><h2>기술 검증</h2><div class="bd"><ul><li>손 인식 실감 미디어 개발은 처음이라 MediaPipe 손끝 추적과 단어 가리키기 테스트부터 시작</li><li>9/21 손 위치 인식 → 9/28 모션·비주얼 → 10/5 인터랙션 → 10/6 적외선 웹캠 → 10/18 2차 디자인 테스트를 영상으로 기록</li><li>카메라 손 인식(MediaPipe 참고) → 화면 모서리 4점 보정 → Unity 손 커서</li><li>주먹 쥐기로 선택, 인식이 불안정하면 YOLO 보완 검토</li></ul></div></section>
+<section><h2>Unity 프로젝트 구조</h2><div class="bd"><ul><li>씬 구성: 시작 → 캐릭터 선택 → 소개 → 감정별 게임 4개(희·노·애·락) → 단어 정보 4개</li><li>게임마다 Manager 스크립트 하나가 규칙을 인스펙터 값으로 관리 (목숨 5개, 오답 연출 1.1초, 정답 3연속 시 피버타임, 90초 BGM)</li><li>코드 수정 없이 밸런스 조절 가능, 1920×900 캔버스로 전시 해상도 대응</li></ul></div></section>
+<section><h2>주차별 개발 과정</h2><div class="bd"><ul><li>5주차: 임시 씬 흐름과 손 커서 입력</li><li>6주차: 디자인 소스 적용, 주먹 선택, 암실 적외선 인식의 한계 확인</li><li>7주차: 희·노·애·락 통합, 4레인·노트·감정별 음악 4곡, 결과 나무 화면과 단어 이름표</li><li>8주차: 콜 앤 리스폰스로 전환(폭죽·격파·우산·박수), 오디오 시간 기준 판정, 단어 정보 화면, GitHub 이전과 인계 문서</li></ul></div></section>
+<section><h2>시행착오와 해결</h2><div class="bd"><ul><li>손을 0.8초 올려 두면 자동 선택됨 → 주먹 쥐기로 분리, 폈다 쥐어야 입력, 입력 간격 0.5초</li><li>결과 나무에서 호버·선택이 반복됨 → 한 번에 하나만 선택, 사라진 키워드는 초기화</li><li>키넥트는 안정적이나 주변 사람까지 인식, 적외선 웹캠은 불안정 → 낮은 위치 설치, 대기 동선 조정, 적외선 램프 테스트</li><li>내 노트북(TouchDesigner 비주얼)과 친구 노트북(Unity 메인 게임)을 연결해 빔 프로젝터로 비주얼을 실시간 송출하는 과정에서 오류가 발생함 → 자세한 오류와 해결 과정은 추후 기록으로 추가 예정</li></ul></div></section>
+<section><h2>TouchDesigner 비주얼</h2><div class="bd"><ul><li>음원을 저·중·고음 대역으로 분석하고 GLSL 노드가 반응</li><li>전시에서 두 번째 빔프로젝터로 배경음악 비주얼 투사 계획</li><li>Unity 게임과 연결 완료, 게임 음악에 맞춰 반응</li></ul></div></section>
+<section><h2>TouchDesigner 비주얼 2차 개발</h2><div class="bd"><p>1차에서는 음원을 저·중·고음 대역으로 분석해 움직이는 오디오 반응형 비주얼을 만들었고, 2차에서는 이를 Unity 게임의 진행과 연결해 전시용 벽 비주얼로 확장했습니다.</p><p>Unity 연동: Unity가 OSC 신호(포트 7000)로 게임 상황을 보내면 TouchDesigner가 이에 맞춰 비주얼을 바꿉니다. 신호는 씬 전환, 캐릭터 선택, 게임 시작과 곡 선택, 정답·오답 판정, 피버 시작·끝, 게임 종료입니다.</p><p>감정별 비주얼: 희·노·애·락 각각의 비주얼을 따로 만들었고, 타이틀과 캐릭터 선택 화면에서는 네 색이 함께 나오는 전체 모드를 보여 줍니다. 모드가 바뀔 때는 도트가 사라졌다 다시 피어납니다.</p><p>하프톤 도트: 만든 화면을 말모이 특유의 하프톤 도트로 바꿔 벽에 내보내며, 감정마다 도트 모양이 다르고 블러 처리한 글로우를 더했습니다.</p><p>곡과 박자 맞춤: 감정별 곡 4곡의 BPM(희 156, 노 140, 애 112, 락 152)과 첫 박 위치를 표로 관리해, 게임이 시작되면 Unity와 같은 곡을 같은 박자로 시작합니다. 캐릭터 선택 화면에서는 고른 캐릭터의 곡을 미리 들려줍니다.</p><p>양쪽 벽 출력: 왼쪽 벽과 오른쪽 벽 출력을 따로 만들고, 프로젝터가 연결된 디스플레이를 찾아 전체 화면으로 띄우는 스크립트를 넣었습니다. 왼쪽 벽에는 모서리 4점을 맞추는 코너 핀 보정을 적용했습니다.</p><p>데모 모드: Unity 없이도 신호를 흉내 내 메인 화면, 캐릭터 선택, 희·노·애·락 게임, 피버까지 약 34초를 재생하고 녹화하는 기능을 만들었습니다. 아래 영상이 이 모드로 녹화한 것입니다.</p></div></section>
+<section><h2>결과</h2><div class="bd"><ul><li>프로젝트 완성, 완성본 플레이 장면은 위 영상 참고</li><li>졸업작품 심사 발표(PT) 전체 1등</li><li>전시 현장 사진과 주차별 개발 과정 이미지·영상은 보완 예정</li></ul></div></section>
+</div>
+<dialog id="lb" aria-label="확대 보기"><div class="lb"><button type="button" id="x">Close</button><div class="st" id="st"></div><p id="cp"></p><div class="pn"><button type="button" id="pv">Prev</button><button type="button" id="nx">Next</button></div></div></dialog>
+<script>
+(function(){
+var C=["타이틀 화면 — 〈말모이〉 메인 비주얼. 팀 디자이너가 만든 소스를 Unity 화면에 배치해 버튼 입력과 화면 전환까지 연결했습니다.", "완성된 프로젝트 시연 영상(약 56초). 인트로 만화 컷과 타이틀 화면에 이어, 벽면에 투사된 게임 화면 앞에서 손동작으로 플레이하는 모습이 담겨 있습니다.", "초기 전시 공간 스케치. 커다란 나무를 중심에 두고 공간 전체를 꾸미는 구상입니다. 나무에 포스트잇을 잎사귀처럼 붙여 꾸미고, 전시 공간은 어둡게 두고 안에는 무드등 같은 조명을 놓는 계획이었습니다. 지금의 리듬게임이 나오기 전, 진지한 '언어 생태계' 방향의 첫 스케치입니다.", "TouchDesigner 실험. 나무 이미지를 가져와 Threshold 노드로 흰 실루엣을 뽑아 보며 나무를 어떻게 비주얼로 풀어낼지 시험했습니다.", "Unity 실험. 단어(좋다, 기쁘다, 행복하다, 설레다)를 모아 화면에 띄우는 방식을 어떻게 개발할지 시험한 화면입니다. 이때까지 리듬게임 요소는 없었습니다.", "나무 비주얼 첫 시안. 리듬게임으로 전환하기 전까지는 나무를 통한 보조 비주얼을 만들 계획이었고, TouchDesigner와 웹 코딩 사이에서 고민하다 JavaScript로 처음 만든 시안입니다. 점으로 이뤄진 나뭇가지가 나타나고 색이 바뀝니다.", "희·노·애·락 캐릭터 시안과 모이(나무 캐릭터) 첫 시안. 나무 키워드에서 나뭇잎을 머리 모양으로 삼아 감정별 색으로 구분했습니다. 캐릭터 디자인은 팀 디자이너가 맡았고, 저는 방향을 지시하고 결과물을 검수했습니다.", "로고 시안 검수. 팀 디자이너가 만든 로고 시안에서 방향이 맞는 부분을 동그라미로 표시해 피드백한 자료입니다.", "1차 시안 Unity 기능 테스트. 처음 나온 희·노·애·락 캐릭터와 게임 비주얼을 Unity에 넣고, 양손 커서로 캐릭터를 고르고 블록을 다루는 기능과 목숨이 줄어드는 동작을 시험했습니다.", "Unity 편집기 — \"노\" 게임 씬(NoGame). 왼쪽 Hierarchy에서 배경·피버타임·오답 연출·상황 설명·캐릭터·타깃·송판·제한시간·목숨 UI를 Canvas 아래로 정리했고, 오른쪽 Inspector의 NoGameManager에서 목숨 5개, 오답 연출 1.1초, 피버타임 조건(정답 3연속), BGM 등을 값으로 조절합니다.", "Unity 편집기 — \"애\" 단어 정보 씬(AeWordInfo). 물방울 모양 단어 5개와 말풍선, 정보 바로 구성했고, WordInfoUI 스크립트가 감정(Ae)별 단어 버튼과 텍스트를 관리합니다. 아래 Project 창에는 감정별 게임 씬 4개와 Word_Result 폴더의 단어 정보 씬 4개가 보입니다.", "1차 개발 — TouchDesigner 오디오 반응형 비주얼 데모. 음원을 저·중·고음 대역으로 나눠 분석해 반응합니다. (소리 재생 가능)", "1차 개발 — TouchDesigner 네트워크 화면. 음원 분석 노드와 GLSL 비주얼 노드로 구성했습니다.", "2차 개발 — 완성 비주얼 데모(약 32초, 소리 재생 가능). 왼쪽·오른쪽 벽에 나가는 화면을 나란히 보여 주는 미리보기를 녹화했습니다. Unity 대신 TouchDesigner 안의 테스트 신호가 메인 화면, 캐릭터 선택, 희·노·애·락 게임, 피버 순서를 재현합니다.", "2차 개발 — TouchDesigner 네트워크 화면. 오디오 분석, Unity 신호(OSC) 수신, 감정별 비주얼, 하프톤 변환, 양쪽 벽 출력으로 구성했습니다."],lb=document.getElementById('lb'),st=document.getElementById('st'),cp=document.getElementById('cp'),B=[].slice.call(document.querySelectorAll('.g button')),cur=0;
+document.querySelectorAll('.g video').forEach(function(v){v.dataset.t=1});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4});document.querySelectorAll('.g video').forEach(function(v){io.observe(v)})}
+function go(i){cur=(i+B.length)%B.length;var m=B[cur].querySelector('video,img').cloneNode(true);
+if(m.tagName==='VIDEO'){m.controls=true;m.muted=true;m.autoplay=true;m.preload='auto';m.removeAttribute('data-t')}
+st.replaceChildren(m);cp.textContent='';var b=document.createElement('b');b.textContent='Fig. '+('0'+(cur+1)).slice(-2);cp.append(b,C[cur]);
+var v=st.querySelector('video');if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+B.forEach(function(b,i){b.addEventListener('click',function(){go(i);lb.showModal()})});
+document.getElementById('pv').onclick=function(){go(cur-1)};document.getElementById('nx').onclick=function(){go(cur+1)};
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+document.getElementById('x').onclick=function(){lb.close()};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+lb.addEventListener('close',function(){st.replaceChildren()});
+})();
+</script></body></html>

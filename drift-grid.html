@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drifting Ecosystem · 2열 격자 시안</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#111110;--mut:#6d6c66;--line:#e4e4e4;--blue:#031ff1;--kr:'Inter','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 var(--kr)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,2.5vw,36px);font:500 13px/1 var(--kr)}
+.top a{color:inherit;text-decoration:none;padding:8px 0}
+.top .n{color:var(--blue);font-weight:600}
+.hd{padding:clamp(28px,5vw,72px) clamp(16px,2.5vw,36px) clamp(20px,3vw,40px)}
+.hd h1{margin:0;font:600 clamp(36px,6vw,96px)/1 var(--kr);letter-spacing:-.02em}
+.hd p{margin:.8em 0 0;color:var(--mut);font-size:14px}
+.g{list-style:none;margin:0;padding:0 clamp(16px,2.5vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.g li{min-width:0}
+.g button{all:unset;display:block;width:100%;cursor:zoom-in}
+.g button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.m{display:block;aspect-ratio:4/3;background:#101012;overflow:hidden}
+.m video,.m img{width:100%;height:100%;object-fit:contain;display:block}
+.c{display:flex;gap:12px;align-items:baseline;padding:10px 0 0;font-size:13px;color:var(--mut)}
+.c b{color:var(--blue);font-weight:600;flex:none}
+.c span{flex:1;color:var(--fg)}
+.c i{font-style:normal;flex:none}
+.tx{aspect-ratio:4/3;background:var(--blue);color:#fff;padding:clamp(18px,3vw,44px);display:flex;align-items:flex-end;overflow:auto}
+.tx b{display:block;font:600 13px/1 var(--kr);letter-spacing:.04em;margin-bottom:14px;opacity:.8}
+.tx p{margin:0;font-size:clamp(13px,1.35vw,18px);line-height:1.7}
+.tx div{width:100%}
+.s{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,64px) clamp(16px,2vw,32px);padding:clamp(48px,8vw,120px) clamp(16px,2.5vw,36px)}
+.s section{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.s h2{grid-column:1/5;margin:0;font:600 13px/1.7 var(--kr);color:var(--blue)}
+.s .bd{grid-column:5/13;max-width:68ch;min-width:0}.s .bd p,.s .bd ul{margin:0 0 .6em}.s .bd ul{padding-left:1.1em}@media(max-width:720px){.s .bd{grid-column:1/-1}}
+dialog{border:0;padding:0;background:#000;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:#000}
+.lb{height:100%;display:grid;grid-template-rows:1fr auto;gap:16px;padding:clamp(12px,2vw,28px)}
+.lb .st{min-height:0;display:flex;align-items:center;justify-content:center}
+.lb .st video,.lb .st img{max-width:100%;max-height:100%}
+.lb p{margin:0;max-width:70ch;font-size:14px;line-height:1.7;color:#ddd}
+.lb p b{color:#8b97ff;margin-right:10px}
+.lb button{all:unset;position:absolute;top:16px;right:20px;z-index:2;background:rgba(0,0,0,.55);padding:8px 10px;cursor:pointer;font:500 13px/1 var(--kr);padding:8px}
+.lb button:focus-visible{outline:2px solid #fff}
+@media(max-width:720px){.s h2,.s p{grid-column:1/-1}.c i{display:none}.g{grid-template-columns:1fr}.tx{aspect-ratio:auto}}
+.dl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0}.dl div{display:contents}.dl dt{grid-column:1/5;font:600 13px/1.7 var(--kr);color:var(--blue)}.dl dd{grid-column:5/13;margin:0 0 6px}.band{background:var(--blue);color:#fff;margin:clamp(8px,1vw,14px) clamp(16px,2.5vw,36px) 0;padding:clamp(18px,3vw,44px);font-size:clamp(14px,1.4vw,18px);line-height:1.7}.band b{display:block;font:600 13px/1 var(--kr);letter-spacing:.04em;margin-bottom:14px;opacity:.8}.band p{margin:0;max-width:70ch}.lb .pn{position:absolute;bottom:20px;right:20px;display:flex;gap:18px}.lb .pn button{position:static}@media(max-width:720px){.dl dt,.dl dd{grid-column:1/-1}}</style></head><body>
+<div class="top"><a class="n" href="index.html">Songjoo Choi</a><a href="index.html#drift">Back</a></div>
+<div class="hd"><h1>Drifting Ecosystem</h1><p>유영하는 생태 · 2열 격자 시안</p></div>
+<ul class="g">
+<li><button type="button" data-i="0"><span class="m"><video src="assets/drift.mp4" poster="assets/posters/drift.jpg" muted loop playsinline preload="metadata"></video></span><span class="c"><b>Fig. 01</b><span>영상(약 5초)</span><i>Video</i></span></button></li>
+<li><button type="button" data-i="1"><span class="m"><img src="assets/drift-still.jpg" alt="Drifting Ecosystem: 스틸 컷" loading="lazy"></span><span class="c"><b>Fig. 02</b><span>스틸 컷</span><i>Image</i></span></button></li>
+<li><button type="button" data-i="2"><span class="m"><img src="assets/mock-drift.jpg" alt="Drifting Ecosystem — 공항 미디어월 목업" loading="lazy"></span><span class="c"><b>Fig. 03</b><span>목업 이미지</span><i>Image</i></span></button></li>
+<li class="tx"><div><b>Concept</b><p>공항 미디어월을 가정한 제너레이티브 미디어아트. 이동 중인 사람들 앞에서 떠다니는 생태계가 시선을 천천히 붙잡습니다.</p></div></li>
+</ul>
+
+<div class="s">
+<section><dl class="dl"><div><dt>유형</dt><dd>가상 제너레이티브 미디어아트</dd></div><div><dt>설정</dt><dd>공항 미디어월</dd></div><div><dt>도구</dt><dd>Midjourney(이미지 생성 · 영상화) · TouchDesigner 후작업 예정</dd></div><div><dt>Tags</dt><dd>Generative Art · Media Wall</dd></div></dl></section>
+<section><h2>콘셉트</h2><div class="bd"><p>공항 미디어월을 가정한 가상 제너레이티브 미디어아트입니다. 이동 중인 사람들 앞에서 떠다니는 생태계가 시선을 천천히 붙잡도록 의도했습니다. 짧게 스쳐 지나가는 관람 환경을 전제로, 어느 순간을 봐도 화면이 비어 보이지 않게 구성했습니다.</p></div></section>
+<section><h2>화면 구성</h2><div class="bd"><p>밝은 회색에서 보라로 번지는 배경 위에 성게·산호·말미잘 같은 유기체가 여러 겹으로 떠 있습니다. 분홍과 파랑의 가늘고 긴 곡선이 화면을 가로질러 흐르고, 투명한 기포가 위로 떠오릅니다. 앞쪽 개체가 크게 지나가며 깊이감을 만들어, 큰 미디어월에서도 한 장면 안에서 가까움과 멂이 느껴지도록 했습니다.</p></div></section>
+<section><h2>제작 기록</h2><div class="bd"><p>Midjourney로 장면 이미지를 생성하고, Midjourney의 영상 기능으로 영상화했습니다. 지금 보이는 영상은 이 단계의 결과이며, 이후 TouchDesigner에서 움직임과 색을 직접 다루는 후작업을 더해 완성도를 높일 예정입니다. 사용한 프롬프트와 시행착오는 3차 개선에서 기록으로 추가합니다.</p></div></section>
+</div>
+<dialog id="lb" aria-label="확대 보기"><div class="lb"><button type="button" id="x">Close</button><div class="st" id="st"></div><p id="cp"></p><div class="pn"><button type="button" id="pv">Prev</button><button type="button" id="nx">Next</button></div></div></dialog>
+<script>
+(function(){
+var C=["영상(약 5초) — 공항 미디어월을 가정한 장면. 산호·성게·해초 같은 유기체와 분홍 촉수가 겹쳐 흐르고 기포가 떠오르며, 화면이 천천히 유기체 사이를 지나갑니다.", "스틸 컷 — 보라·회색 배경 위에 유기체와 투명한 곡선, 물방울이 겹겹이 놓인 장면.", "목업 이미지 — 유영하는 생태를 공항 출국장의 대형 미디어월에 적용한 모습을 가정한 시안. 이동 중인 사람들의 시선이 닿는 높이에 큰 스크린을 두어, 오가는 사람들 앞에서 화면이 천천히 시선을 붙잡도록 상정했습니다."],lb=document.getElementById('lb'),st=document.getElementById('st'),cp=document.getElementById('cp'),B=[].slice.call(document.querySelectorAll('.g button')),cur=0;
+document.querySelectorAll('.g video').forEach(function(v){v.dataset.t=1});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4});document.querySelectorAll('.g video').forEach(function(v){io.observe(v)})}
+function go(i){cur=(i+B.length)%B.length;var m=B[cur].querySelector('video,img').cloneNode(true);
+if(m.tagName==='VIDEO'){m.controls=true;m.muted=true;m.autoplay=true;m.preload='auto';m.removeAttribute('data-t')}
+st.replaceChildren(m);cp.textContent='';var b=document.createElement('b');b.textContent='Fig. '+('0'+(cur+1)).slice(-2);cp.append(b,C[cur]);
+var v=st.querySelector('video');if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+B.forEach(function(b,i){b.addEventListener('click',function(){go(i);lb.showModal()})});
+document.getElementById('pv').onclick=function(){go(cur-1)};document.getElementById('nx').onclick=function(){go(cur+1)};
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+document.getElementById('x').onclick=function(){lb.close()};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+lb.addEventListener('close',function(){st.replaceChildren()});
+})();
+</script></body></html>
