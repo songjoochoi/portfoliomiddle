@@ -324,15 +324,23 @@ new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(hl
       if(a.id==='detroit')heroInit();
       cnt.textContent=n+' / '+String(arts.length).padStart(2,'0');
       box.querySelectorAll('.dt-nav button').forEach(function(b){b.addEventListener('click',function(){render(+b.getAttribute('data-g'));dt.scrollTo({top:0})})});
-      cur_i=i;
+      cur_i=i;if(dt.classList.contains('on')){if(idx()!==i)history.replaceState(null,'','#'+arts[i].id);tt(i)}
     }
-    function open(i){render(i);dt.classList.add('on');dt.setAttribute('aria-hidden','false');root.classList.add('dt-open');dt.scrollTop=0}
-    function close(){dt.classList.remove('on');dt.setAttribute('aria-hidden','true');root.classList.remove('dt-open');box.querySelectorAll('video').forEach(function(v){v.pause()});if(cur_i>=0){var a=arts[cur_i];if(a)a.scrollIntoView({block:'center'})}cur_i=-1}
+    var base=document.title,opener=null,pushed=false;
+    function idx(){var k=location.hash.slice(1);for(var j=0;j<arts.length;j++)if(arts[j].id===k)return j;return -1}
+    function tt(i){var n=arts[i].querySelector('h3');document.title=(n?n.textContent.trim()+' · ':'')+'Songjoo Choi';dt.setAttribute('aria-label',n?n.textContent.trim():'')}
+    function show(i){opener=document.activeElement;render(i);dt.classList.add('on');dt.setAttribute('aria-hidden','false');root.classList.add('dt-open');dt.scrollTop=0;tt(i);setTimeout(function(){var x=document.getElementById('dtx');if(x)x.focus({preventScroll:true})},30)}
+    function hide(){dt.classList.remove('on');dt.setAttribute('aria-hidden','true');root.classList.remove('dt-open');box.querySelectorAll('video').forEach(function(v){v.pause()});if(cur_i>=0){var a=arts[cur_i];if(a)a.scrollIntoView({block:'center'})}cur_i=-1;document.title=base;dt.removeAttribute('aria-label');if(opener&&opener.focus&&document.contains(opener))opener.focus({preventScroll:true});opener=null}
+    function open(i){if(idx()!==i){history.pushState(null,'','#'+arts[i].id);pushed=true}show(i)}
+    function close(){if(idx()<0){hide();return}if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);hide()}}
+    function sync(){var i=idx();if(i>=0){if(cur_i!==i||!dt.classList.contains('on'))show(i)}else if(dt.classList.contains('on'))hide()}
+    addEventListener('popstate',sync);
     arts.forEach(function(a,i){var t=a.querySelector('.t'),b=document.createElement('button');b.type='button';b.className='more';b.innerHTML='<span data-ko="상세 보기" data-en="View project" data-ja="詳細を見る">상세 보기</span>';b.firstChild.textContent=b.firstChild.getAttribute('data-'+cur);
       t.appendChild(b);b.addEventListener('click',function(){open(i)});a.querySelector('h3').addEventListener('click',function(){open(i)})});
     document.getElementById('dtx').addEventListener('click',close);document.getElementById('dtx2').addEventListener('click',close);
     addEventListener('keydown',function(e){if(!dt.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){render((cur_i+1)%arts.length);dt.scrollTo({top:0})}if(e.key==='ArrowLeft'){render((cur_i-1+arts.length)%arts.length);dt.scrollTo({top:0})}});
     addEventListener('langchange',function(){if(cur_i>=0)render(cur_i)});
+    sync();
   })();
 
 
