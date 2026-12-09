@@ -30,7 +30,7 @@ ul.b li{position:relative;padding-left:14px;margin:0 0 6px}ul.b li:before{conten
 .im figure{margin:0}.im img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--card)}.im.fit img{object-fit:contain;background:#fff;border:1px solid var(--line)}
 .im figcaption{margin-top:6px;color:var(--mut);font-size:12.5px;line-height:1.55;word-break:keep-all}
 @media(max-width:760px){.sx{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.im,.im.two{grid-template-columns:minmax(0,1fr)}.tb td:first-child{white-space:normal}}
-[data-lang=en] .sx>h2 small{display:none}</style></head><body><main class="w">
+[data-lang=en] .sx>h2 small{display:none}.lead2{margin:0 0 16px;max-width:70ch;font-size:15px;line-height:1.7;color:var(--ink-2);word-break:keep-all}.tbw{overflow-x:auto}.tbw .tb{min-width:620px}</style></head><body><main class="w">
 <div class="top"><a href="index.html">← Back</a><span><a href="verify.html">Verification</a>&emsp;Songjoo Choi&emsp;<span data-lang-slot></span></span></div>
 <h1>Process</h1>
 <p class="lead">사람의 지각과 행동을 근거로 설계하고, 초안은 AI와 만들고, 마지막은 직접 확인하고 손으로 고칩니다. 이 페이지는 그 과정을 실제 작업을 예로 설명합니다.</p>
@@ -61,6 +61,7 @@ ul.b li{position:relative;padding-left:14px;margin:0 0 6px}ul.b li:before{conten
 <li>판단은 사람이 합니다: 주제와 방향, 무엇을 남기고 버릴지, 완성 기준은 직접 정합니다</li>
 </ul></div></section>
 
+<section class="sx"><h2>도구, MCP, 스킬<small>Tools, MCP, Skills</small></h2><div><p class="lead2">MCP는 AI가 외부 프로그램에 연결해 읽고 조작하게 해 주는 방식이고, 스킬은 AI가 특정 작업(PDF 제작 등)을 하는 절차를 묶어 둔 것입니다. 아래는 실제로 쓴 것만 적었습니다.</p><div class="tbw"><table class="tb"><tr><th>도구</th><th>AI가 한 일</th><th>내가 한 일</th></tr><tr><td>TouchDesigner MCP</td><td>Claude가 실행 중인 TouchDesigner에 직접 연결해 노드 목록, 파라미터, 오류 메시지를 읽고 노드를 만들거나 값을 바꾸고, 출력 화면을 보며 결과를 확인</td><td>무엇을 만들지 정하고, 화면에서 의도와 맞는지 판단해 다음 수정을 지시</td></tr><tr><td>Claude (웹·코드 제작)</td><td>이 사이트의 HTML·CSS·JS 작성, 4개 언어 번역표 작성, GitHub 저장소 반영, 헤드리스 브라우저로 화면 캡처와 동작 테스트, 표준·접근성·성능 검사 실행</td><td>구조와 디자인 방향을 정하고, 결과 화면을 직접 보고 고칠 점을 지시</td></tr><tr><td>Claude 스킬·문서 도구</td><td>PDF 제작 스킬로 과제 PDF를 만들고, 컴퓨터 폴더 연결로 로컬 작업 파일을 읽고, Claude Docs에 정리한 프로젝트 문서를 읽어 포트폴리오에 반영</td><td>어떤 자료를 쓸지 고르고, 사실과 다른 내용은 빼도록 확인</td></tr><tr><td>Midjourney</td><td>장면 이미지 생성과 영상화 (유영하는 생태, 빛의너머, Detroit: Become Human)</td><td>프롬프트 방향과 선택, 후작업으로 마감</td></tr><tr><td>Gemini</td><td>DAOON에서 가상 의뢰인 역할을 맡아 요구를 전달 (실제 클라이언트가 아닌 AI 가상 클라이언트)</td><td>질문하고 요구를 해석해 설계에 반영</td></tr></table></div><ul class="b" style="margin-top:18px"><li>AI가 틀린 사례: 인트로를 바꾸는 과정에서 AI가 코드를 중복으로 넣어 Language 메뉴가 두 번 나왔고, 이를 화면에서 발견한 것은 저였습니다</li><li>검증 방식: AI가 만든 결과를 그대로 믿지 않고, 실행해서 화면을 보고, W3C·axe·Lighthouse 같은 도구로 측정한 뒤 고치는 순서를 반복했습니다 (Verification 페이지 참고)</li><li>한계: AI는 실제 휴대폰에서의 느낌이나 사람이 쓰기 편한지는 판단하지 못합니다. 그 부분은 제가 직접 써 보고 정합니다</li></ul></div></section>
 <section class="sx"><h2>수작업 보정<small>Hand-finishing</small></h2><div>
 <div class="cs"><h3>1. Midjourney 결과 선별과 재생성</h3>
 <ul class="b"><li>생성된 장면 중 작품 방향에 맞는 것을 고르고, 맞지 않으면 다시 생성해 영상으로 이어갔습니다</li><li>빛의너머는 TouchDesigner(GLSL)로 후작업해 후작업 영상과 원본을 함께 올렸고, TouchDesigner를 Claude에 연결하다 생긴 오류와 해결 과정도 기록했습니다. 유영하는 생태의 후작업은 아직 하지 않았습니다</li></ul>
