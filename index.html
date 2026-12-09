@@ -177,9 +177,13 @@ html{scroll-behavior:auto}
 .sp .fade{display:none}
 body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(40px);
 background:radial-gradient(38% 38% at 22% 78%,#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(40% 40% at 78% 80%,#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(42% 42% at 50% 96%,#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(46% 46% at 82% 40%,#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(36% 36% at 14% 34%,#b9a4ff 0,rgba(185,164,255,0) 100%);
-opacity:.85;animation:spg1 16s ease-in-out infinite alternate}
-@keyframes spg1{0%{transform:translate3d(-4%,2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(5%,3%,0) rotate(-6deg) scale(1.02)}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}.sp,.sg,.sf{background:transparent!important}
+opacity:.85;animation:spg1 9s ease-in-out infinite alternate}
+@keyframes spg1{0%{transform:translate3d(-12%,8%,0) rotate(-10deg) scale(.96)}50%{transform:translate3d(10%,-10%,0) rotate(14deg) scale(1.2)}100%{transform:translate3d(14%,10%,0) rotate(-12deg) scale(1.05)}}
+body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(40px);
+background:radial-gradient(40% 40% at 80% 75%,#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(40% 40% at 20% 78%,#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(44% 44% at 18% 30%,#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(46% 46% at 55% 92%,#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(38% 38% at 84% 28%,#b9a4ff 0,rgba(185,164,255,0) 100%);
+opacity:0;animation:spg2 9s ease-in-out infinite alternate}
+@keyframes spg2{0%{opacity:0;transform:translate3d(12%,-8%,0) rotate(12deg) scale(1.15)}100%{opacity:.85;transform:translate3d(-12%,10%,0) rotate(-14deg) scale(.96)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}body::after{opacity:0}}.sp,.sg,.sf{background:transparent!important}
 .dt,#dtlb{--sans:var(--kr)}.dt *{font-family:inherit}
 .dt-g{border-top:0;padding-top:0;gap:0 24px}
 .dt-meta{border-top:1px solid var(--line);padding-top:22px;gap:0;align-content:start}
