@@ -84,6 +84,7 @@ html.dt-open{overflow-y:hidden}
 .dt-media .rw{display:flex;gap:clamp(8px,1vw,14px);align-items:flex-start}
 .dt-media .it{min-width:0;flex:var(--fr) 1 0}
 .dt-media .rw.solo .it{flex:none;width:100%;max-width:calc(var(--fr)*72vh)}
+.dt-media .rw.big .it{max-width:none}
 .dt-media .it>button{all:unset;display:block;width:100%;cursor:zoom-in}
 .dt-media .it>button:focus-visible{outline:2px solid #031ff1;outline-offset:3px}
 .dt-media .m{display:block;aspect-ratio:var(--ar);background:var(--card);overflow:hidden;border-radius:2px}
@@ -98,8 +99,8 @@ a.ref:hover{background:rgba(3,31,241,.08)}
 #dtlb{border:0;padding:0;background:#000;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
 #dtlb::backdrop{background:#000}
 #dtlb .lb{height:100%;display:grid;grid-template-rows:1fr auto;gap:16px;padding:clamp(12px,2vw,28px)}
-#dtlb .st{min-height:0;display:flex;align-items:center;justify-content:center}
-#dtlb .st video,#dtlb .st img{max-width:100%;max-height:100%}
+#dtlb .st{min-height:0;position:relative;height:auto;margin:0;perspective:none}
+#dtlb .st video,#dtlb .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #dtlb p{margin:0;max-width:70ch;padding-right:120px;font:400 14px/1.7 var(--kr);color:#ddd}#dtlb p b{color:#8b97ff;margin-right:10px}
 #dtlb button{all:unset;position:absolute;top:16px;right:20px;z-index:2;background:rgba(0,0,0,.55);padding:8px 10px;cursor:pointer;font:500 13px/1 var(--sans);color:#fff}
 #dtlb .pn{position:absolute;bottom:20px;right:20px;display:flex;gap:18px}#dtlb .pn button{position:static;background:none}
@@ -397,8 +398,8 @@ new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(hl
         +'<div class="dt-nav"><button type="button" data-g="'+(i-1+arts.length)%arts.length+'"><small>Previous</small><b>'+esc(pv.querySelector('h3').textContent)+'</b></button><button type="button" data-g="'+(i+1)%arts.length+'"><small>Next</small><b>'+esc(nx.querySelector('h3').textContent)+'</b></button></div>';
       var m=document.getElementById('dtm'),src=[].slice.call(a.querySelectorAll('.sl>img,.sl>video,.m>video')),fr=[],ri=0;dt.setAttribute('data-w',a.id);
       var fs=src.map(function(el,ii){var u=el.getAttribute('src'),dm=DIM[u]||[16,9],cp=(d.caps||[])[ii];return{el:el,w:dm[0],h:dm[1],ar:dm[0]/dm[1],cap:cp?cp[0]:''}});
-      while(ri<fs.length){var r=[ri];if(fs[ri].ar<=2.2&&ri+1<fs.length&&fs[ri+1].ar<=2.2)r.push(ri+1);fr.push(r);ri+=r.length}
-      fr.forEach(function(r){var row=document.createElement('div');row.className='rw'+(r.length==1?' solo':'');r.forEach(function(ii){var f=fs[ii],el=f.el,v=el.tagName==='VIDEO',it=document.createElement('div');it.className='it';it.id='f'+(ii+1);it.style.setProperty('--ar',f.w+'/'+f.h);it.style.setProperty('--fr',f.ar.toFixed(3));
+      while(ri<fs.length){var r=[ri];if(!(a.id==='malmoi'&&ri<2)&&fs[ri].ar<=2.2&&ri+1<fs.length&&fs[ri+1].ar<=2.2)r.push(ri+1);fr.push(r);ri+=r.length}
+      fr.forEach(function(r){var row=document.createElement('div');row.className='rw'+(r.length==1?' solo':'')+(a.id==='malmoi'&&r[0]<2?' big':'');r.forEach(function(ii){var f=fs[ii],el=f.el,v=el.tagName==='VIDEO',it=document.createElement('div');it.className='it';it.id='f'+(ii+1);it.style.setProperty('--ar',f.w+'/'+f.h);it.style.setProperty('--fr',f.ar.toFixed(3));
         var b=document.createElement('button');b.type='button';b.setAttribute('data-i',ii);var mm=document.createElement('span');mm.className='m';var c=el.cloneNode(true);c.removeAttribute('style');c.removeAttribute('class');
         if(v){c.removeAttribute('autoplay');c.muted=true;c.defaultMuted=true;c.setAttribute('muted','');c.controls=false;c.loop=true;c.playsInline=true;c.preload='metadata'}else{c.loading='lazy';c.width=f.w;c.height=f.h}
         mm.appendChild(c);b.appendChild(mm);var cc=document.createElement('span');cc.className='c';cc.innerHTML='<b>'+String(ii+1).padStart(2,'0')+'</b><span>'+esc((f.cap.indexOf(' \u2014 ')>-1?f.cap.split(' \u2014 ')[0]:f.cap.split(/[.(]/)[0]).trim().slice(0,34))+'</span><i>'+(v?'Video':'Image')+'</i>';b.appendChild(cc);it.appendChild(b);row.appendChild(it)});m.appendChild(row)});
