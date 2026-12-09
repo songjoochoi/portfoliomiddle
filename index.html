@@ -77,15 +77,6 @@ html.dt-open{overflow-y:hidden}
 .dt-body .sec.np li{padding-left:0}.dt-body .sec.np li:before{display:none}
 .dt-meta{position:sticky;top:72px;align-self:start}
 @media (max-width:760px){.dt-body .sx{grid-template-columns:minmax(0,1fr)}.dt-meta{position:static}}
-.dt-hero{position:relative;margin:0 0 5vh;aspect-ratio:16/9;max-height:72vh;width:100%;overflow:hidden;background:#000;border-radius:2px;cursor:ew-resize}
-.dt-hero video{width:100%;height:100%;object-fit:cover;display:block}
-.dt-hero .hh{position:absolute;left:0;right:0;bottom:0;padding:clamp(40px,8vw,120px) clamp(16px,3vw,40px) clamp(16px,3vw,32px);background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;pointer-events:none}
-.dt-hero .tw{margin:0 0 10px;font:500 clamp(26px,5vw,64px)/1.12 var(--kr);letter-spacing:-.04em;white-space:pre-wrap;word-break:keep-all}
-.dt-hero .tw i{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:middle;margin-left:3px;animation:twb 1s step-end infinite}
-@keyframes twb{50%{opacity:0}}
-.dt-hero .sb{margin:0 0 8px;font:400 clamp(13px,1.5vw,19px)/1.4 var(--kr);letter-spacing:-.02em;opacity:.92}
-.dt-hero small{font:400 12px/1.5 var(--sans);opacity:.8}
-@media(hover:none),(max-width:1023px){.dt-hero{cursor:auto}.dt-hero .hint{display:none}}
 .dt-lead{margin:0 0 clamp(32px,5vw,72px)}
 .dt-lead b{display:block;margin:0 0 16px;font:600 13px/1 var(--sans);color:var(--a)}
 .dt-lead .lead{margin:0;max-width:30em;font:400 clamp(18px,2.2vw,32px)/1.55 var(--kr);letter-spacing:-.02em;word-break:keep-all;text-wrap:pretty}
@@ -313,7 +304,7 @@ p.addEventListener('pointerleave',function(){tr=0;if(!raf)raf=requestAnimationFr
 
 <div class="dt" id="dt" role="dialog" aria-modal="true" aria-hidden="true"><div class="dt-in"><div class="dt-top"><button type="button" id="dtx"><span data-ko="작업 목록" data-ja="作品一覧" data-en="All works">작업 목록</span></button><span class="cnt" id="dtc"></span><button type="button" id="dtx2">Close</button></div><div id="dtb"></div></div></div>
 
-<div class="wk" id="wk" role="dialog" aria-modal="true" aria-label="Work" aria-hidden="true"><div class="wk-top"><span data-lang-slot></span><button type="button" id="wkx">Close</button></div><h2 class="wk-h"><span class="w">Work</span></h2><ul class="wk-g"><li><button type="button" data-i="0"><span class="im"><img src="assets/malmoi.jpg" alt="Malmoi" loading="lazy"></span><span class="nm"><span>Malmoi</span></span><span class="ct">인터랙티브 전시</span></button></li><li><button type="button" data-i="1"><span class="im"><img src="assets/posters/drift.jpg" alt="Drifting Ecosystem" loading="lazy"></span><span class="nm"><span>Drifting Ecosystem</span></span><span class="ct">제너레이티브 미디어아트</span></button></li><li><button type="button" data-i="2"><span class="im"><img src="assets/posters/beyond-td.jpg" alt="Beyond the Light" loading="lazy"></span><span class="nm"><span>Beyond the Light</span></span><span class="ct">모션 미디어아트</span></button></li><li><button type="button" data-i="3"><span class="im"><img src="assets/posters/detroit.jpg" alt="Detroit: Become Human" loading="lazy"></span><span class="nm"><span>Detroit: Become Human</span></span><span class="ct">개인 작업</span></button></li><li><button type="button" data-i="4"><span class="im"><span class="ph">In progress</span></span><span class="nm"><span>DAOON</span></span><span class="ct">인터랙티브 웹 경험 · 가상 클라이언트</span></button></li><li><button type="button" data-i="5"><span class="im"><img src="assets/crossing/hero.jpg" alt="Songjoo Crossing" loading="lazy"></span><span class="nm"><span>Songjoo Crossing</span></span><span class="ct">인터랙티브 웹 · 기말 과제</span></button></li></ul></div>
+<div class="wk" id="wk" role="dialog" aria-modal="true" aria-label="Work" aria-hidden="true"><div class="wk-top"><span data-lang-slot></span><button type="button" id="wkx">Close</button></div><h2 class="wk-h"><span class="w">Work</span></h2><ul class="wk-g"><li><button type="button" data-i="0"><span class="im"><img src="assets/malmoi.jpg" alt="Malmoi" loading="lazy"></span><span class="nm"><span>Malmoi</span></span><span class="ct">인터랙티브 전시</span></button></li><li><button type="button" data-i="1"><span class="im"><img src="assets/posters/th-drift.jpg" alt="Drifting Ecosystem" loading="lazy"></span><span class="nm"><span>Drifting Ecosystem</span></span><span class="ct">제너레이티브 미디어아트</span></button></li><li><button type="button" data-i="2"><span class="im"><img src="assets/posters/th-beyond.jpg" alt="Beyond the Light" loading="lazy"></span><span class="nm"><span>Beyond the Light</span></span><span class="ct">모션 미디어아트</span></button></li><li><button type="button" data-i="3"><span class="im"><img src="assets/posters/th-detroit.jpg" alt="Detroit: Become Human" loading="lazy"></span><span class="nm"><span>Detroit: Become Human</span></span><span class="ct">개인 작업</span></button></li><li><button type="button" data-i="4"><span class="im"><span class="ph">In progress</span></span><span class="nm"><span>DAOON</span></span><span class="ct">인터랙티브 웹 경험 · 가상 클라이언트</span></button></li><li><button type="button" data-i="5"><span class="im"><img src="assets/crossing/hero.jpg" alt="Songjoo Crossing" loading="lazy"></span><span class="nm"><span>Songjoo Crossing</span></span><span class="ct">인터랙티브 웹 · 기말 과제</span></button></li></ul></div>
 <script>(function(){var wk=document.getElementById("wk"),r=document.documentElement;function ui(){wk.classList.add("on");wk.setAttribute("aria-hidden","false");r.classList.add("wk-open");wk.scrollTop=0}function uc(){wk.classList.remove("on");wk.setAttribute("aria-hidden","true");r.classList.remove("wk-open")}
 var pushed=false,ids=[].map.call(document.querySelectorAll("article.w"),function(a){return a.id});function open(){if(location.hash!=="#works"){history.pushState(null,"","#works");pushed=true}ui()}function close(){if(location.hash!=="#works"){uc();return}if(pushed){pushed=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);uc()}}
 addEventListener("popstate",function(){var h=location.hash.slice(1);if(h==="works"){if(!wk.classList.contains("on"))ui()}else if(ids.indexOf(h)<0&&wk.classList.contains("on"))uc()});if(location.hash==="#works")ui();
@@ -361,25 +352,6 @@ new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(hl
         arts=[].slice.call(document.querySelectorAll('article.w')),ids=arts.map(function(a){return a.id}),cur_i=-1,root=document.documentElement;
     function L(a,k){return a.getAttribute('data-ko')}
     function lang(e){return e.getAttribute('data-ko')||e.textContent}
-    var heroT=null;
-    function heroInit(){
-      clearTimeout(heroT);var el=document.getElementById('dth');if(!el)return;var v=el.querySelector('video'),w=document.getElementById('dtw'),
-        txt='Detroit: Become Human',
-        rm=matchMedia('(prefers-reduced-motion:reduce)').matches,k=0;
-      function tick(){if(!document.body.contains(w))return;w.innerHTML=txt.slice(0,k).replace(/</g,'&lt;')+(k<txt.length?'<i></i>':'');if(k<txt.length){k++;heroT=setTimeout(tick,rm?0:42)}}
-      rm?(k=txt.length,tick()):(k=0,heroT=setTimeout(tick,500));
-      if(rm){v.preload='metadata';return}
-      if(innerWidth<1024||!matchMedia('(hover:hover)').matches){v.loop=true;var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});return}
-      var px=null,tt=0,busy=false;
-      v.addEventListener('seeked',function(){busy=false});
-      el.addEventListener('mousemove',function(e){
-        if(px===null){px=e.clientX;return}
-        var d=v.duration;if(!d)return;var dx=e.clientX-px;px=e.clientX;
-        tt=Math.max(0,Math.min(d,tt+dx/el.clientWidth*d*1.2));
-        if(!busy){busy=true;v.currentTime=tt}else{}
-      });
-      el.addEventListener('mouseleave',function(){px=null});
-    }
     var DIM={"assets/crossing/hero.jpg":[1440,900],"assets/crossing/manga.jpg":[1440,900],"assets/crossing/film.jpg":[1440,900],"assets/crossing/music.jpg":[1440,900],"assets/crossing/photo.jpg":[1440,900],"assets/crossing/acnh.jpg":[1440,900],"assets/malmoi.jpg":[1920,900],"assets/malmoi-final.mp4":[1600,900],"assets/process-sketch.jpg":[1200,1600],"assets/process-td-tree.jpg":[1428,812],"assets/process-unity-words.jpg":[1600,787],"assets/process-tree.mp4":[1086,720],"assets/process-char.jpg":[1320,440],"assets/process-logo.jpg":[1287,592],"assets/process-unity1.mp4":[1340,720],"assets/unity-nogame.jpg":[1918,1010],"assets/unity-wordinfo.jpg":[1919,1011],"assets/malmoi-wall.mp4":[960,300],"assets/malmoi-td.jpg":[1426,822],"assets/malmoi-wall2.mp4":[960,300],"assets/malmoi-td2.jpg":[978,671],"assets/drift.mp4":[832,464],"assets/drift-still.jpg":[1472,816],"assets/mock-drift.jpg":[1448,1086],"assets/detroit.mp4":[832,464],"assets/detroit-capture.jpg":[876,494],"assets/detroit-1.jpg":[888,502],"assets/detroit-2.jpg":[878,498],"assets/beyond-td.mp4":[960,720],"assets/beyond.mp4":[1280,960],"assets/mock-beyond.jpg":[1448,1086]},lbData=[],lbi=0,mio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4});
     var dlb=document.createElement('dialog');dlb.id='dtlb';dlb.setAttribute('aria-label','Zoom');dlb.innerHTML='<div class="lb"><button type="button" id="lbx">Close</button><div class="st"></div><p></p><div class="pn"><button type="button" id="lbp">Prev</button><button type="button" id="lbn">Next</button></div></div>';document.body.appendChild(dlb);
     function lbgo(i){var n=lbData.length;if(!n)return;lbi=(i+n)%n;var f=lbData[lbi],c=f.el.cloneNode(true),st=dlb.querySelector('.st'),p=dlb.querySelector('p');c.removeAttribute('style');c.removeAttribute('class');
@@ -399,7 +371,6 @@ new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(hl
       var q=0,sec=(d.secs||(d.sec?[d.sec]:[])).map(function(x){return '<div class="sx"><h4>'+esc(x.t[q]||x.t[0])+'</h4><ul class="sec'+(/^\s*·/.test(x.b[q]||x.b[0])?'':' np')+'">'+esc(x.b[q]||x.b[0]).split('\n').map(function(l){return '<li>'+l.replace(/^\s*·\s*/,'')+'</li>'}).join('')+'</ul></div>'}).join('');
       var nx=arts[(i+1)%arts.length],pv=arts[(i-1+arts.length)%arts.length];
       box.innerHTML='<h2>'+esc(h3)+'</h2><p class="sub">'+lang(ko)+'</p>'
-        +(a.id==='detroit'?'<div class="dt-hero" id="dth"><video muted playsinline preload="auto" src="assets/detroit-scrub.mp4"></video><div class="hh"><h3 class="tw" id="dtw"></h3><p class="sb">인간과 기계의 경계를 바라보다</p></div></div>':'')
         +'<div class="dt-lead"><b>Concept</b><p class="lead">'+(d.lead?esc(d.lead):lang(p))+'</p></div><div class="dt-media" id="dtm"></div>'
         +'<div class="dt-g"><dl class="dt-meta">'+rows+'<div><dt>Tags</dt><dd><div class="tags">'+tags.innerHTML+'</div></dd></div></dl>'
         +'<div class="dt-body">'+sec+'</div></div>'
@@ -412,7 +383,6 @@ new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(hl
         if(v){c.removeAttribute('autoplay');c.muted=true;c.defaultMuted=true;c.setAttribute('muted','');c.controls=false;c.loop=true;c.playsInline=true;c.preload='metadata'}else{c.loading='lazy';c.width=f.w;c.height=f.h}
         mm.appendChild(c);b.appendChild(mm);var cc=document.createElement('span');cc.className='c';cc.innerHTML='<b>'+String(ii+1).padStart(2,'0')+'</b><span>'+esc((f.cap.indexOf(' \u2014 ')>-1?f.cap.split(' \u2014 ')[0]:f.cap.split(/[.(]/)[0]).trim().slice(0,34))+'</span><i>'+(v?'Video':'Image')+'</i>';b.appendChild(cc);it.appendChild(b);row.appendChild(it)});m.appendChild(row)});
       lbData=fs;if(window.IntersectionObserver){m.querySelectorAll('video').forEach(function(v){mio.observe(v)})}
-      if(a.id==='detroit')heroInit();
       cnt.textContent=n+' / '+String(arts.length).padStart(2,'0');
       box.querySelectorAll('.dt-nav button').forEach(function(b){b.addEventListener('click',function(){render(+b.getAttribute('data-g'));dt.scrollTo({top:0})})});
       cur_i=i;if(dt.classList.contains('on')){if(idx()!==i)history.replaceState(null,'','#'+arts[i].id);tt(i)}
