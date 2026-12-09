@@ -178,14 +178,12 @@ html{scroll-behavior:auto}
 .sp .fade{display:none}
 body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(40px);
 background:radial-gradient(38% 38% at calc(22% + var(--a1x,0px)) calc(78% + var(--a1y,0px)),#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(40% 40% at calc(78% + var(--a2x,0px)) calc(80% + var(--a2y,0px)),#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(42% 42% at calc(50% + var(--a3x,0px)) calc(96% + var(--a3y,0px)),#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(46% 46% at calc(82% + var(--a4x,0px)) calc(40% + var(--a4y,0px)),#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(36% 36% at calc(14% + var(--a5x,0px)) calc(34% + var(--a5y,0px)),#b9a4ff 0,rgba(185,164,255,0) 100%);
-opacity:.85;animation:spg1 9s ease-in-out infinite alternate}
+opacity:.85;animation:spg1 6s ease-in-out infinite alternate}
 body::after{translate:var(--mx,0px) var(--my,0px)}
-#glow{position:fixed;left:0;top:0;width:26vmax;height:26vmax;margin:-13vmax 0 0 -13vmax;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;will-change:transform;background:radial-gradient(closest-side,rgba(255,95,134,.8) 0,rgba(255,210,63,.55) 35%,rgba(91,140,255,.3) 65%,rgba(91,140,255,0) 100%)}
-#glow.on{opacity:1}
 @keyframes spg1{0%{transform:translate3d(-12%,8%,0) rotate(-10deg) scale(.96)}50%{transform:translate3d(10%,-10%,0) rotate(14deg) scale(1.2)}100%{transform:translate3d(14%,10%,0) rotate(-12deg) scale(1.05)}}
 body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(40px);
 background:radial-gradient(40% 40% at 80% 75%,#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(40% 40% at 20% 78%,#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(44% 44% at 18% 30%,#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(46% 46% at 55% 92%,#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(38% 38% at 84% 28%,#b9a4ff 0,rgba(185,164,255,0) 100%);
-opacity:0;animation:spg2 9s ease-in-out infinite alternate}
+opacity:0;animation:spg2 6s ease-in-out infinite alternate}
 @keyframes spg2{0%{opacity:0;transform:translate3d(12%,-8%,0) rotate(12deg) scale(1.15)}100%{opacity:.85;transform:translate3d(-12%,10%,0) rotate(-14deg) scale(.96)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}body::after{opacity:0}}.sp,.sg,.sf{background:transparent!important}
 .dt,#dtlb{--sans:var(--kr)}.dt *{font-family:inherit}
@@ -252,19 +250,19 @@ if(tr>0||r>1)raf=requestAnimationFrame(tick);else for(i=0;i<ws.length;i++)ws[i].
 p.addEventListener('pointermove',function(e){if(!tr&&r<1){cx=e.clientX;cy=e.clientY}tx=e.clientX;ty=e.clientY;R=parseFloat(getComputedStyle(p).fontSize)*1.5;tr=R;if(!raf)raf=requestAnimationFrame(tick)});
 p.addEventListener('pointerleave',function(){tr=0;if(!raf)raf=requestAnimationFrame(tick)})}})()</script>
 
-<script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;var g=document.createElement('div');g.id='glow';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var b=document.body.style,
+<script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;var b=document.body.style,
 H=[[.22,.78,.5,.9,.7,0],[.78,.8,.4,.6,1,2],[.5,.96,.35,.8,.5,4],[.82,.4,.6,1,.8,1],[.14,.34,.45,.7,.9,3]],
 tx=0,ty=0,x=0,y=0,mx=0,my=0,tmx=0,tmy=0,px=0,py=0,boost=0,tb=0,ph=0,last=0,on=0;
 function tick(t){requestAnimationFrame(tick);var dt=Math.min(50,t-(last||t));last=t;if(document.hidden)return;
-boost+=(tb-boost)*.06;ph+=dt*.0007*(1+boost*2.2);x+=(tx-x)*.18;y+=(ty-y)*.18;mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;
-g.style.transform='translate3d('+x+'px,'+y+'px,0)';b.setProperty('--mx',mx+'px');b.setProperty('--my',my+'px');
+boost+=(tb-boost)*.06;ph+=dt*.0019*(1+boost*2.2);mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;
+b.setProperty('--mx',mx+'px');b.setProperty('--my',my+'px');
 var W=innerWidth,Hh=innerHeight,EW=W*1.5,EH=Hh*1.5,A=1+boost*.9;
 for(var i=0;i<5;i++){var h=H[i],hx=h[0]*EW,hy=h[1]*EH,ox=Math.sin(ph*h[3]+h[5])*EW*.13*A,oy=Math.cos(ph*h[4]*1.3+h[5])*EH*.13*A,
 qx=(px+W*.25-hx)*h[2]*boost,qy=(py+Hh*.25-hy)*h[2]*boost;
 b.setProperty('--a'+(i+1)+'x',(ox+qx)+'px');b.setProperty('--a'+(i+1)+'y',(oy+qy)+'px')}}
 requestAnimationFrame(tick);
-addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(!on){on=1;x=e.clientX;y=e.clientY;g.classList.add('on')}tx=px=e.clientX;ty=py=e.clientY;tb=1;tmx=(e.clientX/innerWidth-.5)*innerWidth*.2;tmy=(e.clientY/innerHeight-.5)*innerHeight*.2},{passive:true});
-document.documentElement.addEventListener('pointerleave',function(){on=0;tb=0;g.classList.remove('on');tmx=tmy=0})})()</script>
+addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;on=1;tx=px=e.clientX;ty=py=e.clientY;tb=1;tmx=(e.clientX/innerWidth-.5)*innerWidth*.2;tmy=(e.clientY/innerHeight-.5)*innerHeight*.2},{passive:true});
+document.documentElement.addEventListener('pointerleave',function(){on=0;tb=0;tmx=tmy=0})})()</script>
 </main><footer class="sf"><span>Songjoo Choi · Creative Technologist</span><span><a href="verify.html">Verification</a>&emsp;<a href="https://github.com/songjoochoi" target="_blank" rel="noopener">GitHub</a>&emsp;<button type="button" id="sft">Back to top ↑</button>&emsp;<span data-lang-slot data-up></span></span></footer>
 <div class="pg">
 
