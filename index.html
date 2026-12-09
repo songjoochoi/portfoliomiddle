@@ -206,7 +206,7 @@ opacity:.85;animation:spg1 16s ease-in-out infinite alternate}
 <script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,v=-1;function f(){var s=Math.max(0,innerWidth-r.clientWidth);if(s!==v){v=s;r.style.setProperty("--sbw",s+"px");dispatchEvent(new Event("resize"))}}f();addEventListener("load",f);addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(r)})()</script>
 <section class="sp" id="sp" aria-label="Songjoo Choi, Creative Technologist">
 <h1 class="vh">Songjoo Choi, Creative Technologist — No two experiences are the same.</h1>
-<div class="sph" id="sph" aria-hidden="true"></div><div class="orbit" aria-hidden="true"></div><div class="fade" aria-hidden="true"></div>
+<div class="orbit" aria-hidden="true"></div><div class="fade" aria-hidden="true"></div>
 <svg class="word" aria-hidden="true"><defs><radialGradient id="spg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="0"><stop offset="0" stop-color="#fff6b0"/><stop offset=".14" stop-color="#ffd23f"/><stop offset=".32" stop-color="#ff8a3d"/><stop offset=".48" stop-color="#ff5f86"/><stop offset=".66" stop-color="#5b8cff"/><stop offset=".88" stop-color="#111"/><stop offset="1" stop-color="#111"/></radialGradient></defs><text id="spw" x="0" y="0">Interactive</text></svg>
 <div class="nav"><span><a href="process.html">Process</a></span><span data-lang-slot></span></div>
 <div class="col mn">
@@ -492,28 +492,5 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en
 var done=false;function fire(){if(!done){done=true;init()}}
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('600 100px Inter'),document.fonts.load('400 21px "Geist Mono"')]).then(fire,fire)}else fire();setTimeout(fire,1500)})();
 </script>
-<script>(function(){var sp=document.getElementById('sp'),box=document.getElementById('sph');if(!sp||!box)return;
-var IM=['posters/malmoi-final','posters/drift','posters/beyond-td','posters/detroit','posters/process-tree','posters/process-unity1','posters/malmoi-wall','posters/beyond','tiles/t1','tiles/t2','tiles/t3','tiles/t4','tiles/t5','tiles/t6'],AR=[1,.8,1.25,.8,1,1.25],
-rm=matchMedia('(prefers-reduced-motion:reduce)').matches,T=[],W=0,H=0,mx=0,my=0,last=performance.now(),on=true,vis=true,raf=0,hov=null;
-function rnd(a,b){return a+Math.random()*(b-a)}
-IM.forEach(function(n,i){var z=rnd(.55,1.35),e=document.createElement('div');e.className='sc';e.style.backgroundImage='url(assets/'+n+'.jpg)';
- var o={e:e,z:z,a:AR[i%AR.length],x:0,y:0,vx:rnd(-22,22)*z,vy:rnd(-16,16)*z,r:rnd(-6,6),vr:rnd(-.8,.8),s:1};
- e.addEventListener('pointerenter',function(){hov=o;e.classList.add('hv')});e.addEventListener('pointerleave',function(){if(hov===o)hov=null;e.classList.remove('hv')});
- box.appendChild(e);T.push(o)});
-function lay(init){var w=sp.clientWidth,h=sp.clientHeight,nar=w<720,base=nar?Math.min(w*.3,120):Math.min(h*.2,190);
- T.forEach(function(o){var ts=base*o.z;o.w=o.a>=1?ts*o.a:ts*o.a*1.25;o.h=ts;o.e.style.setProperty('--w',o.w+'px');o.e.style.setProperty('--h',o.h+'px');
-  o.e.style.zIndex=Math.round(o.z*10);o.e.style.opacity=(.55+.45*(o.z-.55)/.8).toFixed(2);
-  if(init||!W){o.x=rnd(0,w);o.y=rnd(0,h)}else{o.x*=w/W;o.y*=h/H}});W=w;H=h}
-function draw(dt){T.forEach(function(o){if(!rm&&o!==hov){o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt}
- var m=o.w*.7+40;if(o.x<-m)o.x=W+m;else if(o.x>W+m)o.x=-m;if(o.y<-m)o.y=H+m;else if(o.y>H+m)o.y=-m;
- o.s+=((o===hov?1.45:1)-o.s)*Math.min(1,dt*10);
- o.e.style.transform='translate3d('+(o.x+mx*o.z*26).toFixed(1)+'px,'+(o.y+my*o.z*18).toFixed(1)+'px,0) rotate('+o.r.toFixed(2)+'deg) scale('+o.s.toFixed(3)+')'});
-}
-function loop(now){raf=0;if(!on||!vis)return;var dt=Math.min(.05,(now-last)/1000||0);last=now;draw(dt);raf=requestAnimationFrame(loop)}
-function run(){if(!raf&&on&&vis&&!rm){last=performance.now();raf=requestAnimationFrame(loop)}}
-sp.addEventListener('pointermove',function(e){var b=sp.getBoundingClientRect();mx=(e.clientX-b.left)/b.width*2-1;my=(e.clientY-b.top)/b.height*2-1},{passive:true});
-sp.addEventListener('pointerleave',function(){mx=0;my=0});
-lay(true);draw(0);
-if(!rm){new IntersectionObserver(function(e){on=e[0].isIntersecting;run()}).observe(sp);document.addEventListener('visibilitychange',function(){vis=!document.hidden;run()});run()}
-addEventListener('resize',function(){lay();draw(0)})})()</script>
+
 </body></html>
