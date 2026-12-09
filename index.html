@@ -187,11 +187,10 @@ html{scroll-behavior:auto}
 
 .sp .go,.bl{display:none}
 .sp .fade{display:none}
-body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(40px);
-background:radial-gradient(38% 38% at 22% 78%,#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(40% 40% at 78% 80%,#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(42% 42% at 50% 96%,#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(46% 46% at 82% 40%,#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(36% 36% at 14% 34%,#b9a4ff 0,rgba(185,164,255,0) 100%);
-opacity:.85;animation:spg1 16s ease-in-out infinite alternate}
-@keyframes spg1{0%{transform:translate3d(-4%,2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(5%,3%,0) rotate(-6deg) scale(1.02)}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}.sp,.sg,.sf{background:transparent!important}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(36px);
+background:radial-gradient(40% 40% at var(--x1,22%) var(--y1,78%),#ffd23f 0,rgba(255,210,63,0) 100%),radial-gradient(42% 42% at var(--x2,78%) var(--y2,80%),#ff5f86 0,rgba(255,95,134,0) 100%),radial-gradient(44% 44% at var(--x3,50%) var(--y3,96%),#ff8a3d 0,rgba(255,138,61,0) 100%),radial-gradient(48% 48% at var(--x4,82%) var(--y4,40%),#5b8cff 0,rgba(91,140,255,0) 100%),radial-gradient(38% 38% at var(--x5,14%) var(--y5,34%),#b9a4ff 0,rgba(185,164,255,0) 100%);
+opacity:.9}
+.sp,.sg,.sf{background:transparent!important}
 .dt,#dtlb{--sans:var(--kr)}.dt *{font-family:inherit}
 .dt-g{border-top:0;padding-top:0;gap:0 24px}
 .dt-meta{border-top:1px solid var(--line);padding-top:22px;gap:0;align-content:start}
@@ -493,4 +492,13 @@ var done=false;function fire(){if(!done){done=true;init()}}
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('600 100px Inter'),document.fonts.load('400 21px "Geist Mono"')]).then(fire,fire)}else fire();setTimeout(fire,1500)})();
 </script>
 
+<script>(function(){var B=[[22,78,.55,.9,.00],[78,80,.4,.7,1.7],[50,96,.7,1.1,3.1],[82,40,.5,.8,4.4],[14,34,.6,1.0,5.6]],st=document.body.style,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mx=.5,my=.5,cx=.5,cy=.5,raf=0,vis=true;
+B.forEach(function(b){b.x=b[0];b.y=b[1]});
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+document.addEventListener('visibilitychange',function(){vis=!document.hidden;if(vis&&!raf)raf=requestAnimationFrame(f)});
+function f(ts){raf=0;if(!vis)return;var t=ts/1000;cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
+B.forEach(function(b,i){var k=b[2],tx=b[0]+Math.sin(t*.35*b[3]+b[4])*26+(cx-.5)*140*k*(i%2?-1:1)+(cx*100-b[0])*.35*k,ty=b[1]+Math.cos(t*.3*b[3]+b[4])*24+(cy-.5)*140*k*(i%2?-1:1)+(cy*100-b[1])*.35*k;
+b.x+=(tx-b.x)*.08;b.y+=(ty-b.y)*.08;st.setProperty('--x'+(i+1),b.x.toFixed(1)+'%');st.setProperty('--y'+(i+1),b.y.toFixed(1)+'%')});
+raf=requestAnimationFrame(f)}
+if(!rm)raf=requestAnimationFrame(f)})();</script>
 </body></html>
